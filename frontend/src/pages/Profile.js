@@ -6,6 +6,7 @@ import { mockUsers, mockTweets } from '../mock';
 import TweetCard from '../components/TweetCard';
 import { Button } from '../components/ui/button';
 import { format } from 'date-fns';
+import { StarDecor, HeartDecor, FlowerDecor, RainbowDecor, Cloud } from '../components/Illustrations';
 
 const Profile = () => {
   const { username } = useParams();
