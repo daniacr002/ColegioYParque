@@ -4,6 +4,7 @@ import TweetCard from '../components/TweetCard';
 import { mockTweets } from '../mock';
 import { useAuth } from '../context/AuthContext';
 import { Sparkles, TrendingUp } from 'lucide-react';
+import { StarDecor, HeartDecor, Cloud, RainbowDecor, ButterflyDecor } from '../components/Illustrations';
 
 const Home = () => {
   const { user } = useAuth();
