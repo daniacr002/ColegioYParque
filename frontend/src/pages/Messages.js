@@ -39,9 +39,13 @@ const Messages = () => {
     : null;
 
   return (
-    <div className="h-screen flex bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
+    <div className="h-screen flex bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 relative overflow-hidden">
+      {/* Floating decorations */}
+      <StarDecor className="absolute top-10 right-10 animate-bounce opacity-30 z-0" size="sm" style={{ animationDuration: '3s' }} />
+      <HeartDecor className="absolute bottom-20 right-20 animate-bounce opacity-30 z-0" size="md" style={{ animationDuration: '2.5s', animationDelay: '1s' }} />
+      
       {/* Conversations List */}
-      <div className="w-full md:w-96 flex flex-col bg-white border-r-2 border-purple-100">
+      <div className="w-full md:w-96 flex flex-col bg-white border-r-2 border-purple-100 z-10">
         <div className="sticky top-0 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 p-5 shadow-lg">
           <div className="flex items-center space-x-2">
             <MessageCircle className="w-6 h-6 text-white" />
