@@ -3,6 +3,7 @@ import { Heart, Repeat2, MessageCircle, UserPlus, Sparkles, Bell } from 'lucide-
 import { mockNotifications, mockUsers } from '../mock';
 import { useNavigate } from 'react-router-dom';
 import { formatDistanceToNow } from 'date-fns';
+import { StarDecor, HeartDecor, Cloud } from '../components/Illustrations';
 
 const Notifications = () => {
   const [notifications, setNotifications] = useState(mockNotifications);
