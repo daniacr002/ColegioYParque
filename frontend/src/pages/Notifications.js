@@ -104,6 +104,16 @@ const Notifications = () => {
       <div className="text-center py-8">
         <p className="text-gray-400 font-semibold">✨ You're all caught up! 🎉</p>
       </div>
+      
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-15px); }
+        }
+        .animate-float {
+          animation: float 6s ease-in-out infinite;
+        }
+      `}</style>
     </div>
   );
 };
