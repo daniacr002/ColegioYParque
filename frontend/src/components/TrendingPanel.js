@@ -2,6 +2,7 @@ import React from 'react';
 import { Search, TrendingUp, Sparkles } from 'lucide-react';
 import { Input } from './ui/input';
 import { mockTrending, mockUsers } from '../mock';
+import { StarDecor, Cloud } from './Illustrations';
 
 const TrendingPanel = () => {
   return (
