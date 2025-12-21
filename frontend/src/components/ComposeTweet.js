@@ -45,7 +45,7 @@ const ComposeTweet = ({ onClose, onTweet }) => {
         />
         <div className="flex-1">
           <Textarea
-            placeholder="What's on your mind? Share something fun! 🌟"
+            placeholder="What's on your mind? Share something fun! ✨"
             value={content}
             onChange={(e) => setContent(e.target.value)}
             className="w-full border-2 border-purple-200 text-lg resize-none focus:ring-2 focus:ring-purple-300 focus:border-purple-400 rounded-2xl min-h-24 bg-white font-medium"
