@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, Image as ImageIcon, Smile } from 'lucide-react';
+import { Send, Image as ImageIcon, Smile, MessageCircle } from 'lucide-react';
 import { mockMessages, mockConversations, mockUsers } from '../mock';
 import { Input } from '../components/ui/input';
 import { formatDistanceToNow } from 'date-fns';
@@ -38,11 +38,14 @@ const Messages = () => {
     : null;
 
   return (
-    <div className="h-screen flex">
+    <div className="h-screen flex bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
       {/* Conversations List */}
-      <div className="w-full md:w-96 border-r border-gray-200 flex flex-col">
-        <div className="sticky top-0 bg-white border-b border-gray-200 p-4">
-          <h2 className="text-xl font-bold">Messages</h2>
+      <div className="w-full md:w-96 flex flex-col bg-white border-r-2 border-purple-100">
+        <div className="sticky top-0 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 p-5 shadow-lg">
+          <div className="flex items-center space-x-2">
+            <MessageCircle className="w-6 h-6 text-white" />
+            <h2 className="text-2xl font-black text-white">Messages</h2>
+          </div>
         </div>
 
         <div className="flex-1 overflow-y-auto">
@@ -52,25 +55,30 @@ const Messages = () => {
               <div
                 key={conversation.id}
                 onClick={() => setSelectedConversation(conversation.conversationId)}
-                className={`p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer transition-colors ${
-                  selectedConversation === conversation.conversationId ? 'bg-gray-100' : ''
+                className={`p-4 hover:bg-purple-50 cursor-pointer transition-all border-b border-purple-100 ${
+                  selectedConversation === conversation.conversationId ? 'bg-purple-100 border-l-4 border-l-purple-500' : ''
                 }`}
               >
                 <div className="flex space-x-3">
-                  <img
-                    src={otherUser?.avatar}
-                    alt={otherUser?.displayName}
-                    className="w-12 h-12 rounded-full"
-                  />
+                  <div className="relative">
+                    <img
+                      src={otherUser?.avatar}
+                      alt={otherUser?.displayName}
+                      className="w-14 h-14 rounded-full border-2 border-purple-200 shadow-md"
+                    />
+                    {conversation.unread && (
+                      <div className="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-r from-pink-500 to-red-500 rounded-full border-2 border-white"></div>
+                    )}
+                  </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <p className="font-bold truncate">{otherUser?.displayName}</p>
-                      <span className="text-xs text-gray-500">
-                        {formatDistanceToNow(new Date(conversation.timestamp), { addSuffix: true })}
+                      <p className="font-black truncate text-gray-800">{otherUser?.displayName}</p>
+                      <span className="text-xs text-gray-500 font-semibold">
+                        {formatDistanceToNow(new Date(conversation.timestamp), { addSuffix: true }).replace('about ', '')}
                       </span>
                     </div>
-                    <p className="text-sm text-gray-500 truncate">
-                      {conversation.unread && <span className="text-blue-500 mr-1">•</span>}
+                    <p className="text-sm text-gray-600 truncate font-medium mt-1">
+                      {conversation.unread && <span className="text-purple-500 font-black mr-1">•</span>}
                       {conversation.lastMessage}
                     </p>
                   </div>
@@ -86,22 +94,22 @@ const Messages = () => {
         {selectedConversation ? (
           <>
             {/* Chat Header */}
-            <div className="sticky top-0 bg-white border-b border-gray-200 p-4">
+            <div className="sticky top-0 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 p-5 shadow-lg">
               <div className="flex items-center space-x-3">
                 <img
                   src={selectedUser?.avatar}
                   alt={selectedUser?.displayName}
-                  className="w-10 h-10 rounded-full"
+                  className="w-12 h-12 rounded-full border-3 border-white shadow-lg"
                 />
                 <div>
-                  <p className="font-bold">{selectedUser?.displayName}</p>
-                  <p className="text-sm text-gray-500">@{selectedUser?.username}</p>
+                  <p className="font-black text-white text-lg">{selectedUser?.displayName}</p>
+                  <p className="text-sm text-white/80 font-semibold">@{selectedUser?.username}</p>
                 </div>
               </div>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4">
+            <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {selectedMessages.map((message) => {
                 const isCurrentUser = message.senderId === '1';
                 return (
@@ -110,16 +118,16 @@ const Messages = () => {
                     className={`flex ${isCurrentUser ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-md px-4 py-2 rounded-2xl ${
+                      className={`max-w-md px-5 py-3 rounded-3xl shadow-md transform transition-all hover:scale-105 ${
                         isCurrentUser
-                          ? 'bg-blue-500 text-white'
-                          : 'bg-gray-200 text-gray-900'
+                          ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
+                          : 'bg-white text-gray-800 border-2 border-purple-100'
                       }`}
                     >
-                      <p>{message.content}</p>
+                      <p className="font-medium">{message.content}</p>
                       <p
-                        className={`text-xs mt-1 ${
-                          isCurrentUser ? 'text-blue-100' : 'text-gray-500'
+                        className={`text-xs mt-1 font-semibold ${
+                          isCurrentUser ? 'text-white/80' : 'text-gray-500'
                         }`}
                       >
                         {formatDistanceToNow(new Date(message.timestamp), { addSuffix: true })}
@@ -131,37 +139,40 @@ const Messages = () => {
             </div>
 
             {/* Message Input */}
-            <div className="border-t border-gray-200 p-4">
-              <div className="flex items-center space-x-2">
-                <button className="text-blue-500 hover:bg-blue-50 rounded-full p-2 transition-colors">
-                  <ImageIcon className="w-5 h-5" />
+            <div className="bg-white border-t-2 border-purple-100 p-4">
+              <div className="flex items-center space-x-3">
+                <button className="text-purple-500 hover:bg-purple-100 rounded-full p-3 transition-all transform hover:scale-110">
+                  <ImageIcon className="w-6 h-6" />
                 </button>
-                <button className="text-blue-500 hover:bg-blue-50 rounded-full p-2 transition-colors">
-                  <Smile className="w-5 h-5" />
+                <button className="text-pink-500 hover:bg-pink-100 rounded-full p-3 transition-all transform hover:scale-110">
+                  <Smile className="w-6 h-6" />
                 </button>
                 <Input
                   type="text"
-                  placeholder="Start a new message"
+                  placeholder="Type a message... 💬"
                   value={messageText}
                   onChange={(e) => setMessageText(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                  className="flex-1 rounded-full border-gray-300"
+                  className="flex-1 rounded-full border-2 border-purple-200 focus:border-purple-400 focus:ring-2 focus:ring-purple-200 px-5 py-3 font-medium"
                 />
                 <button
                   onClick={handleSendMessage}
                   disabled={!messageText.trim()}
-                  className="text-blue-500 hover:bg-blue-50 rounded-full p-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-full p-3 transition-all transform hover:scale-110 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
                 >
-                  <Send className="w-5 h-5" />
+                  <Send className="w-6 h-6" />
                 </button>
               </div>
             </div>
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center text-gray-500">
+          <div className="flex-1 flex items-center justify-center">
             <div className="text-center">
-              <h3 className="text-2xl font-bold mb-2">Select a message</h3>
-              <p>Choose from your existing conversations or start a new one</p>
+              <div className="inline-block bg-gradient-to-br from-purple-400 to-pink-400 rounded-full p-8 mb-6 animate-bounce">
+                <MessageCircle className="w-16 h-16 text-white" />
+              </div>
+              <h3 className="text-3xl font-black text-gray-700 mb-3">Start Chatting! 👋</h3>
+              <p className="text-gray-500 font-semibold">Pick a friend and send them a message</p>
             </div>
           </div>
         )}
