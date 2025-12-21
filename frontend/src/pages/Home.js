@@ -27,7 +27,14 @@ const Home = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50 relative overflow-hidden">
+      {/* Floating decorations */}
+      <StarDecor className="absolute top-20 right-10 animate-bounce opacity-40" size="md" style={{ animationDuration: '3s' }} />
+      <HeartDecor className="absolute top-40 left-10 animate-bounce opacity-40" size="sm" style={{ animationDuration: '2.5s', animationDelay: '1s' }} />
+      <ButterflyDecor className="absolute bottom-32 right-20 animate-float opacity-50" size="md" />
+      <Cloud className="absolute top-10 left-1/4 animate-float opacity-30" size="sm" color="rgba(255,255,255,0.8)" />
+      <RainbowDecor className="absolute bottom-10 left-10 opacity-20 animate-pulse" size="lg" />
+      
       {/* Header */}
       <div className="sticky top-0 z-10 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 shadow-lg">
         <div className="px-6 py-4 flex items-center justify-between">
@@ -42,7 +49,7 @@ const Home = () => {
         </div>
       </div>
 
-      <div className="p-4">
+      <div className="p-4 relative">
         {/* Compose Tweet */}
         <ComposeTweet onTweet={handleNewTweet} />
 
@@ -65,6 +72,16 @@ const Home = () => {
           <p className="text-gray-400 font-semibold">🌈 You've seen all the latest posts! 🎨</p>
         </div>
       </div>
+      
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        .animate-float {
+          animation: float 6s ease-in-out infinite;
+        }
+      `}</style>
     </div>
   );
 };
