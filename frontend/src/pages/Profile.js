@@ -25,7 +25,7 @@ const Profile = () => {
       <StarDecor className="absolute top-24 right-10 animate-bounce opacity-40" size="lg" style={{ animationDuration: '3s' }} />
       <HeartDecor className="absolute top-40 left-10 animate-bounce opacity-40" size="md" style={{ animationDuration: '2.5s', animationDelay: '0.5s' }} />
       <FlowerDecor className="absolute bottom-32 right-20 animate-float opacity-50" size="lg" />
-      <Cloud className="absolute top-10 right-1/4 animate-float opacity-30" size="md" color=\"rgba(255,255,255,0.8)\" />
+      <Cloud className="absolute top-10 right-1/4 animate-float opacity-30" size="md" color="rgba(255,255,255,0.8)" />
       <RainbowDecor className="absolute bottom-20 left-20 opacity-20 animate-pulse" size="lg" />
       
       {/* Header */}
