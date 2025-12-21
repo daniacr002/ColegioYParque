@@ -33,18 +33,16 @@ const AppRoutes = () => {
         path="/*"
         element={
           <ProtectedRoute>
-            <Layout>
-              <Routes>
-                <Route path="/home" element={<Home />} />
-                <Route path="/profile/:username" element={<Profile />} />
-                <Route path="/explore" element={<Explore />} />
-                <Route path="/notifications" element={<Notifications />} />
-                <Route path="/messages" element={<Messages />} />
-              </Routes>
-            </Layout>
+            <Layout />
           </ProtectedRoute>
         }
-      />
+      >
+        <Route path="home" element={<Home />} />
+        <Route path="profile/:username" element={<Profile />} />
+        <Route path="explore" element={<Explore />} />
+        <Route path="notifications" element={<Notifications />} />
+        <Route path="messages" element={<Messages />} />
+      </Route>
     </Routes>
   );
 };
