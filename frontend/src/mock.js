@@ -16,15 +16,15 @@ export const mockUsers = [
   },
   {
     id: '2',
-    username: 'sarahsmith',
-    displayName: 'Sarah Smith',
-    email: 'sarah@example.com',
-    bio: '🎨 Digital artist | Nature lover | Making the world colorful',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah',
+    username: 'sophiapark',
+    displayName: 'Sophia Park',
+    email: 'sophia@schoolpark.com',
+    bio: '🎨 Creative soul | Love drawing & painting | Spreading joy! 💖',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sophia&hair=long02&hairColor=auburn&eyes=happy&mouth=smile&skinColor=light',
     coverImage: 'https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1200&h=400&fit=crop',
-    followers: 5678,
-    following: 234,
-    joinedDate: '2019-08-20',
+    followers: 823,
+    following: 412,
+    joinedDate: '2023-05-20',
     verified: false
   },
   {
