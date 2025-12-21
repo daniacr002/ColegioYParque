@@ -6,7 +6,11 @@ import { StarDecor, Cloud } from './Illustrations';
 
 const TrendingPanel = () => {
   return (
-    <div className="sticky top-0 p-4 space-y-4">
+    <div className="sticky top-0 p-4 space-y-4 relative">
+      {/* Floating decorations */}
+      <StarDecor className="absolute top-2 right-2 animate-bounce opacity-20" size="sm" style={{ animationDuration: '3s' }} />
+      <Cloud className="absolute bottom-10 left-2 animate-float opacity-20" size="sm" color="rgba(255,255,255,0.8)" />
+      
       {/* Search Box */}
       <div className="relative">
         <Search className="absolute left-4 top-4 w-5 h-5 text-purple-500" />
