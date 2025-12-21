@@ -30,9 +30,7 @@ const Layout = () => {
         <div className="w-20 xl:w-72 sticky top-0 h-screen flex flex-col justify-between bg-white border-r-2 border-purple-100 shadow-lg p-4">
           <div>
             <div className="mb-8 p-3 flex items-center space-x-2">
-              <div className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-full p-2 animate-pulse">
-                <Sparkles className="w-6 h-6 text-white" />
-              </div>
+              <RainbowLogo size="md" />
               <span className="hidden xl:inline text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">SchoolPark</span>
             </div>
             
