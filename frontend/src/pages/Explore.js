@@ -3,6 +3,7 @@ import { Search, TrendingUp, Sparkles, Star } from 'lucide-react';
 import { Input } from '../components/ui/input';
 import { mockTweets, mockTrending } from '../mock';
 import TweetCard from '../components/TweetCard';
+import { StarDecor, Cloud, ButterflyDecor } from '../components/Illustrations';
 
 const Explore = () => {
   const [searchQuery, setSearchQuery] = useState('');
