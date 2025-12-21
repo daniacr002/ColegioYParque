@@ -199,11 +199,11 @@ export const mockTweets = [
 ];
 
 export const mockTrending = [
-  { id: '1', category: 'Technology', topic: 'AI Revolution', tweets: '45.2K' },
-  { id: '2', category: 'Sports', topic: 'World Cup Finals', tweets: '123K' },
-  { id: '3', category: 'Entertainment', topic: 'New Movie Release', tweets: '67.8K' },
-  { id: '4', category: 'News', topic: 'Climate Summit', tweets: '34.5K' },
-  { id: '5', category: 'Technology', topic: 'SpaceX Launch', tweets: '89.3K' }
+  { id: '1', category: 'Games', topic: 'Roblox New Update', tweets: '45.2K' },
+  { id: '2', category: 'Fun', topic: 'Friendship Day', tweets: '123K' },
+  { id: '3', category: 'Arts & Crafts', topic: 'DIY Rainbow Art', tweets: '67.8K' },
+  { id: '4', category: 'School', topic: 'Science Fair Ideas', tweets: '34.5K' },
+  { id: '5', category: 'Pets', topic: 'Cutest Puppies', tweets: '89.3K' }
 ];
 
 export const mockNotifications = [
