@@ -3,15 +3,15 @@
 export const mockUsers = [
   {
     id: '1',
-    username: 'johndoe',
-    displayName: 'John Doe',
-    email: 'john@example.com',
-    bio: 'Software developer | Tech enthusiast | Coffee lover ☕',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=John',
-    coverImage: 'https://images.unsplash.com/photo-1557683316-973673baf926?w=1200&h=400&fit=crop',
-    followers: 1234,
-    following: 567,
-    joinedDate: '2020-01-15',
+    username: 'emmabright',
+    displayName: 'Emma Bright',
+    email: 'emma@schoolpark.com',
+    bio: '🌈 Art lover | Rainbow chaser | Making friends every day! ✨',
+    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Emma&hair=long01&hairColor=pastelRed&eyes=happy&mouth=smile&skinColor=light',
+    coverImage: 'https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=1200&h=400&fit=crop',
+    followers: 456,
+    following: 289,
+    joinedDate: '2023-03-15',
     verified: true
   },
   {
