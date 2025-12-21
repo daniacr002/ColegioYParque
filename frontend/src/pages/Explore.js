@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, TrendingUp, Sparkles, Star } from 'lucide-react';
 import { Input } from '../components/ui/input';
 import { mockTweets, mockTrending } from '../mock';
 import TweetCard from '../components/TweetCard';
@@ -9,43 +9,46 @@ const Explore = () => {
   const [activeTab, setActiveTab] = useState('forYou');
 
   const tabs = [
-    { id: 'forYou', label: 'For you' },
-    { id: 'trending', label: 'Trending' },
-    { id: 'news', label: 'News' },
-    { id: 'sports', label: 'Sports' },
-    { id: 'entertainment', label: 'Entertainment' }
+    { id: 'forYou', label: 'For you', emoji: '✨' },
+    { id: 'trending', label: 'Trending', emoji: '🔥' },
+    { id: 'news', label: 'News', emoji: '📰' },
+    { id: 'sports', label: 'Sports', emoji: '⚽' },
+    { id: 'entertainment', label: 'Fun', emoji: '🎭' }
   ];
 
   return (
-    <div className="min-h-screen">
-      {/* Header with Search */}
-      <div className="sticky top-0 z-10 bg-white border-b border-gray-200">
-        <div className="p-3">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
+      {/* Header with gradient */}
+      <div className="sticky top-0 z-10 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 shadow-lg">
+        <div className="p-4">
           <div className="relative">
-            <Search className="absolute left-4 top-3 w-5 h-5 text-gray-500" />
+            <Search className="absolute left-4 top-4 w-5 h-5 text-purple-500" />
             <Input
               type="text"
-              placeholder="Search Twitter"
+              placeholder="Search SchoolPark... 🔍"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 py-3 bg-gray-100 border-none rounded-full focus:bg-white focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-12 pr-4 py-4 bg-white border-2 border-white rounded-full focus:ring-4 focus:ring-purple-300 font-semibold text-lg shadow-lg"
             />
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="flex overflow-x-auto scrollbar-hide">
+        <div className="flex overflow-x-auto scrollbar-hide bg-white/20 backdrop-blur-sm">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-shrink-0 px-6 py-4 font-semibold hover:bg-gray-50 transition-colors relative ${
-                activeTab === tab.id ? 'text-gray-900' : 'text-gray-500'
+              className={`flex-shrink-0 px-6 py-4 font-black hover:bg-white/30 transition-all relative min-w-fit ${
+                activeTab === tab.id ? 'text-white' : 'text-white/70'
               }`}
             >
-              {tab.label}
+              <span className="flex items-center space-x-2">
+                <span>{tab.emoji}</span>
+                <span>{tab.label}</span>
+              </span>
               {activeTab === tab.id && (
-                <div className="absolute bottom-0 left-0 right-0 h-1 bg-blue-500 rounded-full" />
+                <div className="absolute bottom-0 left-0 right-0 h-1 bg-white rounded-full shadow-lg" />
               )}
             </button>
           ))}
@@ -53,17 +56,25 @@ const Explore = () => {
       </div>
 
       {/* Content */}
-      <div>
+      <div className="p-4">
         {activeTab === 'trending' ? (
-          <div className="divide-y divide-gray-200">
+          <div className="space-y-3">
             {mockTrending.map((trend) => (
               <div
                 key={trend.id}
-                className="p-4 hover:bg-gray-50 cursor-pointer transition-colors"
+                className="bg-white rounded-3xl p-5 hover:shadow-lg cursor-pointer transition-all transform hover:scale-[1.02] border-2 border-purple-100 shadow-md"
               >
-                <p className="text-xs text-gray-500">{trend.category} · Trending</p>
-                <p className="font-bold mt-1">{trend.topic}</p>
-                <p className="text-sm text-gray-500 mt-1">{trend.tweets} Tweets</p>
+                <div className="flex items-start space-x-3">
+                  <div className="bg-gradient-to-br from-orange-400 to-pink-400 rounded-full p-3">
+                    <TrendingUp className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-xs text-purple-600 font-bold">{trend.category} • Trending</p>
+                    <p className="font-black text-lg mt-1 text-gray-800">{trend.topic}</p>
+                    <p className="text-sm text-gray-600 font-semibold mt-1">{trend.tweets} Posts</p>
+                  </div>
+                  <Star className="w-6 h-6 text-yellow-400 fill-yellow-400" />
+                </div>
               </div>
             ))}
           </div>
