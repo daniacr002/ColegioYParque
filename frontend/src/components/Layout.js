@@ -1,8 +1,9 @@
 import React from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Home, Search, Bell, Mail, User, LogOut, Sparkles } from 'lucide-react';
+import { Home, Search, Bell, Mail, User, LogOut } from 'lucide-react';
 import TrendingPanel from './TrendingPanel';
+import RainbowLogo from './RainbowLogo';
 
 const Layout = () => {
   const { user, logout } = useAuth();
