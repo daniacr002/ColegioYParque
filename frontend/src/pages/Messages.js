@@ -3,6 +3,7 @@ import { Send, Image as ImageIcon, Smile, MessageCircle } from 'lucide-react';
 import { mockMessages, mockConversations, mockUsers } from '../mock';
 import { Input } from '../components/ui/input';
 import { formatDistanceToNow } from 'date-fns';
+import { StarDecor, HeartDecor } from '../components/Illustrations';
 
 const Messages = () => {
   const [selectedConversation, setSelectedConversation] = useState(null);
