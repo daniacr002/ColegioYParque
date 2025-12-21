@@ -32,6 +32,9 @@ const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/camera-capture" element={<CameraCapture />} />
+      <Route path="/success" element={<Success />} />
       <Route
         path="/*"
         element={
