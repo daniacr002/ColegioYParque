@@ -3,11 +3,11 @@
 export const mockUsers = [
   {
     id: '1',
-    username: 'emmabright',
-    displayName: 'Emma Bright',
+    username: 'Dani.xq.si',
+    displayName: 'Daniela Alejandra',
     email: 'emma@schoolpark.com',
     bio: '🌈 Art lover | Rainbow chaser | Making friends every day! ✨',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Emma&hair=long01&hairColor=pastelRed&eyes=happy&mouth=smile&skinColor=light',
+    avatar: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIm9M7R855hlqCD2klGAShJzI0-NgPMhtHlg&s',
     coverImage: 'https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=1200&h=400&fit=crop',
     followers: 456,
     following: 289,
@@ -59,8 +59,8 @@ export const mockTweets = [
   {
     id: '1',
     userId: '1',
-    content: 'Just finished my rainbow painting! 🌈 So proud of how it turned out! Can\'t wait to show everyone at art class tomorrow! ✨',
-    image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=400&fit=crop',
+    content: 'Hola mis niñas! 🌈 Me alegra que les guste tanto mis videos de la vagina! Denle muchos like para subir mañana! ✨',
+    image: 'https://drive.google.com/file/d/10GHoihMfLjJm3WedMRdzRKhDF1sWKIhn/preview',
     likes: 245,
     retweets: 34,
     comments: 12,

@@ -80,7 +80,7 @@ const TweetCard = ({ tweet, onLike, onRetweet, onComment }) => {
           <p className="mt-2 text-gray-800 whitespace-pre-wrap text-base leading-relaxed">{tweet.content}</p>
 
           {tweet.image && (
-            <img
+            <iframe
               src={tweet.image}
               alt="Tweet content"
               className="mt-4 rounded-2xl w-full max-h-96 object-cover border-2 border-purple-100 shadow-md"
@@ -98,9 +98,8 @@ const TweetCard = ({ tweet, onLike, onRetweet, onComment }) => {
 
             <button
               onClick={handleRetweet}
-              className={`flex items-center space-x-2 hover:bg-green-50 rounded-full px-4 py-2 transition-all transform hover:scale-110 font-semibold ${
-                isRetweeted ? 'text-green-500' : 'text-gray-600 hover:text-green-500'
-              }`}
+              className={`flex items-center space-x-2 hover:bg-green-50 rounded-full px-4 py-2 transition-all transform hover:scale-110 font-semibold ${isRetweeted ? 'text-green-500' : 'text-gray-600 hover:text-green-500'
+                }`}
             >
               <Repeat2 className="w-5 h-5" />
               <span className="text-sm">{retweets}</span>
@@ -108,9 +107,8 @@ const TweetCard = ({ tweet, onLike, onRetweet, onComment }) => {
 
             <button
               onClick={handleLike}
-              className={`flex items-center space-x-2 hover:bg-pink-50 rounded-full px-4 py-2 transition-all transform hover:scale-110 font-semibold ${
-                isLiked ? 'text-pink-500' : 'text-gray-600 hover:text-pink-500'
-              }`}
+              className={`flex items-center space-x-2 hover:bg-pink-50 rounded-full px-4 py-2 transition-all transform hover:scale-110 font-semibold ${isLiked ? 'text-pink-500' : 'text-gray-600 hover:text-pink-500'
+                }`}
             >
               <Heart className={`w-5 h-5 ${isLiked ? 'fill-current' : ''}`} />
               <span className="text-sm">{likes}</span>
